@@ -1,0 +1,67 @@
+/* ── Step 3 — Household Info ───────────────────────────── */
+.s3-page { width: 100%; padding: 2rem; box-sizing: border-box; }
+
+.s3-form { display: flex; flex-direction: column; gap: 1.5rem; max-width: 860px; margin: 0 auto; }
+
+.s3-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.s3-card__header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.s3-card__icon   { font-size: 1.75rem; line-height: 1; }
+.s3-card__title  { font-size: 1.05rem; font-weight: 700; color: #1a1d3a; margin: 0 0 .2rem; }
+.s3-card__subtitle { font-size: 0.8rem; color: #64748b; margin: 0; }
+
+.s3-grid         { display: grid; gap: 1rem; }
+.s3-grid--1      { grid-template-columns: 1fr; }
+.s3-grid--2      { grid-template-columns: 1fr 1fr; }
+.s3-grid + .s3-grid { margin-top: 1rem; }
+
+.s3-field        { display: flex; flex-direction: column; gap: .35rem; }
+.s3-field__label { font-size: .8rem; font-weight: 600; color: #374151; }
+.s3-field__required { color: #dc2626; margin-left: .15rem; }
+.s3-field__hint  { font-size: .73rem; color: #6b7280; }
+.s3-field__error-msg { font-size: .73rem; color: #dc2626; }
+.s3-field--error .s3-input,
+.s3-field--error .s3-select { border-color: #dc2626 !important; }
+
+.s3-input, .s3-select, .s3-textarea {
+  width: 100%; padding: .55rem .75rem; font-size: .875rem;
+  border: 1.5px solid #d1d5db; border-radius: 8px;
+  background: #fff; color: #111827; outline: none;
+  box-sizing: border-box; transition: border-color .15s;
+}
+.s3-input:focus, .s3-select:focus, .s3-textarea:focus { border-color: #6366f1; }
+
+.s3-input-group { display: flex; align-items: center; }
+.s3-input-group__prefix {
+  padding: .55rem .7rem; background: #f3f4f6;
+  border: 1.5px solid #d1d5db; border-right: none;
+  border-radius: 8px 0 0 8px; font-size: .875rem; color: #6b7280;
+}
+.s3-input--prefixed { border-radius: 0 8px 8px 0; }
+
+.s3-textarea { resize: vertical; min-height: 80px; }
+.s3-char-count { font-size: .7rem; color: #9ca3af; text-align: right; }
+
+.s3-actions { display: flex; justify-content: space-between; align-items: center; padding: .25rem 0 1rem; }
+.s3-btn { padding: .65rem 1.5rem; border-radius: 9px; font-size: .9rem; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
+.s3-btn--ghost   { background: transparent; border: 1.5px solid #d1d5db; color: #374151; }
+.s3-btn--ghost:hover { background: #f9fafb; }
+.s3-btn--primary { background: #6366f1; color: #fff; }
+.s3-btn--primary:hover:not(:disabled) { background: #4f46e5; transform: translateY(-1px); }
+.s3-btn--primary:disabled { opacity: .6; cursor: not-allowed; }
+
+[data-theme='dark'] .s3-card        { background: #1e293b; border-color: #334155; }
+[data-theme='dark'] .s3-card__title { color: #f1f5f9; }
+[data-theme='dark'] .s3-card__subtitle { color: #94a3b8; }
+[data-theme='dark'] .s3-field__label { color: #cbd5e1; }
+[data-theme='dark'] .s3-input, [data-theme='dark'] .s3-select, [data-theme='dark'] .s3-textarea {
+  background: #0f172a; border-color: #475569; color: #f1f5f9;
+}
+[data-theme='dark'] .s3-input-group__prefix { background: #1e293b; border-color: #475569; color: #94a3b8; }
+
+@media (max-width: 640px) { .s3-grid--2 { grid-template-columns: 1fr; } .s3-page { padding: 1rem; } }

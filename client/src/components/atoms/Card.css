@@ -1,0 +1,55 @@
+/* ── Card atom ───────────────────────────────────────────────────────────── */
+
+.card-atom {
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* ── Variants ─── */
+.card-atom--default {
+  border: 1px solid var(--color-border);
+}
+.card-atom--flat {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.card-atom--outlined {
+  border: 1px solid var(--color-primary);
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ── Padding ─── */
+.card-atom--pad-sm  { padding: var(--space-md); }
+.card-atom--pad-md  { padding: var(--space-lg) var(--space-xl); }
+.card-atom--pad-lg  { padding: var(--space-2xl); }
+
+/* ── Header / title / actions ─── */
+.card-atom__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.card-atom__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.card-atom__actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.card-atom__body {
+  display: flex;
+  flex-direction: column;
+}

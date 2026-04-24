@@ -1,0 +1,17 @@
+// metadata module
+//
+// Responsibility: holds project-wide metadata, shared constants,
+// and cross-cutting value objects (e.g. domain enums, version info).
+// This module must NOT depend on any other project module.
+
+plugins {
+    // java-conventions is applied automatically by the root subprojects block;
+    // no additional plugins are needed for this placeholder.
+}
+
+description = 'Shared metadata, constants, and cross-cutting value objects'
+
+dependencies {
+    // No intra-project dependencies — this is the foundation layer.
+    // Add compile-only or implementation dependencies here as the module grows.
+}

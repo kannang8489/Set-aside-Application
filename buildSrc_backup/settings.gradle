@@ -1,0 +1,2 @@
+// buildSrc settings — isolates the build-logic classpath from the main build
+rootProject.name = 'buildSrc'

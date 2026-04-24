@@ -1,0 +1,27 @@
+// core module
+//
+// Responsibility: domain model, business logic, repository interfaces,
+// and application services.  Depends on :metadata for shared types.
+// Must NOT depend on :web or any web-framework specifics.
+
+plugins {
+    // java-conventions applied by root subprojects block
+}
+
+description = 'Domain model, business logic, and application services'
+
+dependencies {
+    // Intra-project: core builds on top of metadata
+    implementation project(':metadata')
+
+    // Spring Data JPA — repository interfaces are defined here
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // PostgreSQL JDBC driver (runtime only; datasource config lives in :web)
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Flyway core — manages DDL migrations; DB-specific dialect module required
+    // for PostgreSQL support in Flyway 10+
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+}

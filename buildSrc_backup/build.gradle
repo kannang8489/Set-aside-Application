@@ -1,0 +1,19 @@
+// buildSrc/build.gradle
+// Configures the buildSrc project itself so that convention plugins
+// written in Groovy DSL are available to every submodule.
+
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+repositories {
+    gradlePluginPortal()
+    mavenCentral()
+}
+
+dependencies {
+    // Needed so the convention plugin can reference Spring Boot and
+    // Dependency-Management plugin IDs in submodule build scripts.
+    implementation 'org.springframework.boot:spring-boot-gradle-plugin:3.3.4'
+    implementation 'io.spring.dependency-management:io.spring.dependency-management.gradle.plugin:1.1.6'
+}

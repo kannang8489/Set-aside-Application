@@ -1,0 +1,28 @@
+// Root build.gradle — configuration shared across ALL subprojects
+group = project.findProperty('projectGroup') ?: 'com.darts'
+version = project.findProperty('projectVersion') ?: '0.0.1-SNAPSHOT'
+group = project.findProperty('projectGroup') ?: 'com.darts'
+version = project.findProperty('projectVersion') ?: '0.0.1-SNAPSHOT'
+
+subprojects {
+    // Apply the shared Java conventions from buildSrc to every submodule
+    apply plugin: 'com.darts.conventions.java-conventions'
+
+    repositories {
+        mavenCentral()
+    }
+
+    // Ensure every submodule resolves dependencies from a consistent BOM
+    apply plugin: 'io.spring.dependency-management'
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+        }
+    }
+
+    // Common test configuration
+    test {
+        useJUnitPlatform()
+    }
+}

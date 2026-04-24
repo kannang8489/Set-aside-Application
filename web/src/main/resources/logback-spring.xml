@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Centralized Logback configuration for the Set-Aside Application.
+  Spring Boot's logback-spring.xml naming convention allows use of
+  <springProfile> tags so that logging behaviour can differ between
+  the 'dev' and 'prod' Spring profiles.
+-->
+<configuration>
+
+    <!-- ================================================================
+         Properties – override via Spring Boot application properties
+         with logging.file.path / logging.file.name if needed.
+         ================================================================ -->
+    <springProperty scope="context" name="APP_NAME"      source="spring.application.name"  defaultValue="set-aside-application"/>
+    <springProperty scope="context" name="LOG_FILE_PATH" source="logging.file.path"         defaultValue="logs"/>
+    <springProperty scope="context" name="LOG_FILE_NAME" source="logging.file.name"         defaultValue="set-aside-application"/>
+
+    <!-- ================================================================
+         Console Appender — coloured for DEV, plain JSON for PROD
+         ================================================================ -->
+    <springProfile name="dev">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <springProfile name="prod">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+                <!-- Structured single-line format suitable for log aggregators -->
+                <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} [%thread] %-5level %logger{50} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <!-- Fallback appender used when no profile is active -->
+    <springProfile name="!dev &amp; !prod">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+    </springProfile>
+
+    <!-- ================================================================
+         Rolling File Appender — writes to logs/ directory
+         ================================================================ -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE_PATH}/${LOG_FILE_NAME}.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- Roll over daily; %i suffix enables size-based sub-rolling -->
+            <fileNamePattern>${LOG_FILE_PATH}/${LOG_FILE_NAME}-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>50MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- Async wrapper to prevent I/O from blocking request threads -->
+    <appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>false</includeCallerData>
+        <appender-ref ref="FILE"/>
+    </appender>
+
+    <!-- ================================================================
+         Logger configuration — profile-specific root levels
+         ================================================================ -->
+
+    <!-- Application packages — always at DEBUG or above in dev, INFO in prod -->
+    <springProfile name="dev">
+        <logger name="com.darts" level="DEBUG" additivity="false">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE"/>
+        </logger>
+        <!-- Show Hibernate SQL with bind parameters in dev -->
+        <logger name="org.hibernate.SQL"                         level="DEBUG" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+        <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+        <!-- Spring Security debug -->
+        <logger name="org.springframework.security"              level="DEBUG" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+        <!-- Actuator -->
+        <logger name="org.springframework.boot.actuate"         level="DEBUG" additivity="false"><appender-ref ref="CONSOLE"/></logger>
+    </springProfile>
+
+    <springProfile name="prod">
+        <logger name="com.darts" level="INFO" additivity="false">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE"/>
+        </logger>
+        <!-- Suppress noisy framework output in production -->
+        <logger name="org.hibernate.SQL"              level="WARN" additivity="false"><appender-ref ref="CONSOLE"/><appender-ref ref="ASYNC_FILE"/></logger>
+        <logger name="org.springframework.security"   level="WARN" additivity="false"><appender-ref ref="CONSOLE"/><appender-ref ref="ASYNC_FILE"/></logger>
+        <logger name="org.springframework.boot.actuate" level="INFO" additivity="false"><appender-ref ref="CONSOLE"/><appender-ref ref="ASYNC_FILE"/></logger>
+    </springProfile>
+
+    <!-- Root logger: covers all other libraries -->
+    <springProfile name="dev">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="prod">
+        <root level="WARN">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="ASYNC_FILE"/>
+        </root>
+    </springProfile>
+
+    <!-- Default when no profile is active -->
+    <springProfile name="!dev &amp; !prod">
+        <logger name="com.darts" level="DEBUG" additivity="false">
+            <appender-ref ref="CONSOLE"/>
+        </logger>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+
+</configuration>

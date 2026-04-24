@@ -1,0 +1,35 @@
+// build-logic module
+//
+// Responsibility: houses project-specific Gradle tasks, custom plugins,
+// and any CI/CD-related build automation that goes beyond what buildSrc
+// provides.  Unlike buildSrc, this module is a REGULAR subproject and
+// is NOT automatically added to the build classpath — it is a placeholder
+// for future Gradle custom-task development.
+//
+// To promote a script here into an actual convention plugin, move it to
+// buildSrc (or wire it as an included-build in settings.gradle).
+
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+repositories {
+    gradlePluginPortal()
+}
+
+gradlePlugin {
+    plugins {
+        javaConventions {
+            id = 'com.darts.conventions.java-conventions'
+            implementationClass = 'com.darts.conventions.JavaConventionsPlugin'
+        }
+    }
+}
+
+description = 'Custom Gradle tasks and build-automation scripts'
+
+dependencies {
+    implementation gradleApi()
+    implementation localGroovy()
+    implementation 'io.spring.gradle:dependency-management-plugin:1.1.7'
+}

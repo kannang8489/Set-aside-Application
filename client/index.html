@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Set-Aside Application</title>
+    <!--
+      Theme initialisation script — runs synchronously before first paint.
+      Reads the user's saved preference from localStorage and sets data-theme
+      on <html> immediately, preventing any flash of the wrong colour scheme.
+      Falls back to 'light' when no preference is stored.
+    -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

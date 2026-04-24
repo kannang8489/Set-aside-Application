@@ -1,0 +1,60 @@
+// Convention plugin: com.darts.conventions.java-conventions
+//
+// Applied automatically by the root build.gradle to EVERY subproject.
+// Provides a consistent baseline: Java toolchain, encoding, compiler args,
+// test logging, and the Spring Dependency-Management BOM.
+
+plugins {
+    id 'java'
+}
+
+// ---------------------------------------------------------------------------
+// Java toolchain — guarantees the same JDK version regardless of what is
+// installed on the host machine (Gradle downloads it if missing).
+// ---------------------------------------------------------------------------
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(
+            Integer.parseInt(
+                project.findProperty('javaVersion')?.toString() ?: '21'
+            )
+        )
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// ---------------------------------------------------------------------------
+// Compiler options
+// ---------------------------------------------------------------------------
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += [
+        '-parameters',       // preserves method parameter names (needed by Spring)
+        '-Xlint:unchecked',  // surface unchecked cast warnings
+        '-Xlint:deprecation' // surface deprecated API usage
+    ]
+}
+
+// ---------------------------------------------------------------------------
+// Test logging — print pass/fail/skip for every test to the console
+// ---------------------------------------------------------------------------
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+        showStandardStreams = false
+    }
+    reports {
+        html.required = true
+        junitXml.required = true
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Common dependencies available in every submodule
+// ---------------------------------------------------------------------------
+dependencies {
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

@@ -1,0 +1,6 @@
+/* ApplicationDashboard — view-level styles */
+.dashboard-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}

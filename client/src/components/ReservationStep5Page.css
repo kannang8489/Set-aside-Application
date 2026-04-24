@@ -1,0 +1,96 @@
+/* ── Step 5 — Review & Certify ──────────────────────────── */
+.s5-page { width: 100%; padding: 2rem; box-sizing: border-box; }
+.s5-form { display: flex; flex-direction: column; gap: 1.5rem; max-width: 860px; margin: 0 auto; }
+
+.s5-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 14px; padding: 1.75rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.s5-card__header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.s5-card__icon   { font-size: 1.75rem; line-height: 1; }
+.s5-card__title  { font-size: 1.05rem; font-weight: 700; color: #1a1d3a; margin: 0 0 .2rem; }
+.s5-card__subtitle { font-size: .8rem; color: #64748b; margin: 0; }
+
+/* Review sections */
+.s5-review-section { margin-bottom: 1.5rem; }
+.s5-review-section:last-child { margin-bottom: 0; }
+.s5-review-section__header { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; padding-bottom: .5rem; border-bottom: 1.5px solid #e2e8f0; }
+.s5-review-section__icon  { font-size: 1.1rem; }
+.s5-review-section__title { font-size: .875rem; font-weight: 700; color: #374151; margin: 0; text-transform: uppercase; letter-spacing: .05em; }
+.s5-review-section__body  { display: flex; flex-direction: column; gap: .35rem; }
+
+.s5-review-row { display: flex; gap: 1rem; padding: .3rem 0; }
+.s5-review-label { flex: 0 0 180px; font-size: .8rem; color: #6b7280; font-weight: 500; }
+.s5-review-value { flex: 1; font-size: .8rem; color: #111827; font-weight: 600; word-break: break-word; }
+
+/* Certifications */
+.s5-cert-list { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.s5-cert-item {
+  display: flex; align-items: flex-start; gap: .75rem;
+  padding: .875rem 1rem; border: 1.5px solid #e2e8f0;
+  border-radius: 10px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.s5-cert-item--checked { border-color: #22c55e; background: #f0fdf4; }
+.s5-cert-check { margin-top: .15rem; accent-color: #22c55e; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+.s5-cert-text  { font-size: .82rem; color: #374151; line-height: 1.5; }
+.s5-cert-item--checked .s5-cert-text { color: #15803d; }
+
+/* Signature */
+.s5-sig-grid { display: grid; grid-template-columns: 1fr 200px; gap: 1rem; margin-bottom: 1rem; }
+.s5-sig-field { display: flex; flex-direction: column; gap: .35rem; }
+.s5-sig-label { font-size: .8rem; font-weight: 600; color: #374151; }
+.s5-required  { color: #dc2626; }
+.s5-sig-input {
+  padding: .6rem .85rem; font-size: .9rem;
+  border: 1.5px solid #d1d5db; border-radius: 8px;
+  background: #fff; color: #111827; outline: none;
+  transition: border-color .15s;
+}
+.s5-sig-input:focus { border-color: #6366f1; }
+
+.s5-sig-preview {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .75rem 1.25rem; background: #f8fafc;
+  border: 1.5px dashed #cbd5e1; border-radius: 10px;
+}
+.s5-sig-preview__text {
+  font-family: 'Georgia', serif; font-size: 1.3rem;
+  color: #1e3a5f; font-style: italic;
+}
+.s5-sig-preview__date { font-size: .75rem; color: #6b7280; }
+
+.s5-error-banner {
+  background: #fee2e2; border: 1px solid #fca5a5;
+  color: #991b1b; padding: .75rem 1rem;
+  border-radius: 8px; font-size: .875rem; font-weight: 500;
+}
+
+.s5-actions { display: flex; justify-content: space-between; align-items: center; padding: .25rem 0 1rem; gap: 1rem; }
+.s5-btn { padding: .65rem 1.5rem; border-radius: 9px; font-size: .9rem; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
+.s5-btn--ghost  { background: transparent; border: 1.5px solid #d1d5db; color: #374151; }
+.s5-btn--ghost:hover { background: #f9fafb; }
+.s5-btn--submit { background: linear-gradient(135deg, #059669, #10b981); color: #fff; padding: .75rem 2rem; font-size: 1rem; }
+.s5-btn--submit:hover:not(:disabled) { background: linear-gradient(135deg, #047857, #059669); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(5,150,105,.3); }
+.s5-btn--submit:disabled { opacity: .55; cursor: not-allowed; }
+
+[data-theme='dark'] .s5-card             { background: #1e293b; border-color: #334155; }
+[data-theme='dark'] .s5-card__title      { color: #f1f5f9; }
+[data-theme='dark'] .s5-review-section__header { border-color: #334155; }
+[data-theme='dark'] .s5-review-section__title  { color: #94a3b8; }
+[data-theme='dark'] .s5-review-label     { color: #94a3b8; }
+[data-theme='dark'] .s5-review-value     { color: #e2e8f0; }
+[data-theme='dark'] .s5-cert-item        { border-color: #334155; }
+[data-theme='dark'] .s5-cert-item--checked { background: rgba(34,197,94,.08); border-color: #22c55e; }
+[data-theme='dark'] .s5-cert-text        { color: #cbd5e1; }
+[data-theme='dark'] .s5-sig-input        { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+[data-theme='dark'] .s5-sig-preview      { background: #0f172a; border-color: #334155; }
+[data-theme='dark'] .s5-sig-preview__text { color: #93c5fd; }
+
+@media (max-width: 640px) {
+  .s5-page { padding: 1rem; }
+  .s5-sig-grid { grid-template-columns: 1fr; }
+  .s5-review-row { flex-direction: column; gap: .15rem; }
+  .s5-review-label { flex: none; }
+}

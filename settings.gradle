@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'set-aside-application'
+
+// Core application submodules
+include 'metadata'
+include 'core'
+include 'web'
+include 'build-logic'

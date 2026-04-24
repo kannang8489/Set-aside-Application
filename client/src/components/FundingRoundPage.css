@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Funding Round Page
+   Optimized layout with 25% selector and unified detail panel
+   ========================================================================== */
+
+.frp-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+}
+
+/* Header layout: Title (left) and Selector (below on left) */
+.frp-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.frp-page__heading {
+  width: 100%;
+}
+
+.frp-page__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.frp-page__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Selector Container - positioned below heading on left */
+.frp-selector-container {
+  width: 320px;
+  min-width: 280px;
+}
+
+.frp-selector {
+  background: var(--color-bg-surface);
+}
+
+.frp-selector__control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.frp-selector__select {
+  width: 100%;
+  appearance: none;
+  padding: 0.65rem 2.5rem 0.65rem 1rem;
+  background: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border-input);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.frp-selector__select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+.frp-selector__chevron {
+  position: absolute;
+  right: 12px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* ── Compact Unified Detail Panel ────────────────────────────────────────── */
+.frp-compact-detail {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.frp-compact-detail__row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-lg) var(--space-xl);
+  gap: var(--space-xl);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.frp-compact-detail__cell {
+  flex: 1;
+}
+
+.frp-compact-detail__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.frp-compact-detail__value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.frp-compact-detail__value--strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.frp-compact-detail__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
+.frp-compact-detail__progress {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-bg-surface);
+}
+
+/* Budget Progress styling */
+.frp-progress__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.frp-progress__track {
+  height: 8px;
+  background: var(--color-bg-elevated);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.frp-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.frp-progress__pct {
+  display: none; /* Hidden in compact view */
+}
+
+/* ── Section Divider ─────────────────────────────────────────────────────── */
+.frp-section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+.frp-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.frp-section-divider__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Badges ──────────────────────────────────────────────────────────────── */
+.frp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.frp-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.frp-badge--open { background: var(--color-success-subtle); color: var(--color-success); }
+.frp-badge--closed { background: #f1f3f5; color: #6c757d; }
+
+/* ── Table Styling (Inherited from before) ─────────────────────────────── */
+.frp-table-section {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.frp-table-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.frp-table-section__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.frp-search__input {
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  width: 240px;
+}
+
+.frp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.frp-table th {
+  text-align: left;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-bg-elevated);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.frp-table td {
+  padding: var(--space-md) var(--space-xl);
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.frp-table tr:hover {
+  background: var(--color-primary-subtle);
+}
+
+.frp-res-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.frp-res-badge--submitted { background: #e3f2fd; color: #1976d2; }
+.frp-res-badge--approved  { background: #e8f5e9; color: #2e7d32; }
+
+.frp-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1024px) {
+  .frp-page__header { flex-direction: column; align-items: stretch; }
+  .frp-selector-container { width: 100%; }
+  .frp-compact-detail__row { flex-wrap: wrap; gap: var(--space-md); }
+  .frp-compact-detail__actions { margin-left: 0; width: 100%; }
+}

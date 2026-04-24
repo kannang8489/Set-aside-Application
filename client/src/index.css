@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  height: 100%;
+}
+
+:root {
+  font-family: var(--font-family);
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  font-family: var(--font-family);
+}
+
+/*
+ * When the auth shell is rendered, force the body background to the
+ * light page colour so there is no dark bleed around the auth panel.
+ * Uses :has() — supported in all modern browsers (Chrome 105+, Safari 15.4+, Firefox 121+).
+ */
+body:has(.auth-shell) {
+  background-color: #f0f2f8 !important;
+  color: #1a1d3a !important;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover { color: var(--color-primary-light); }
+
+h1,h2,h3,h4,h5,h6 {
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-dim); }

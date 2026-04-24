@@ -1,0 +1,78 @@
+/* ── ThemeToggle atom ────────────────────────────────────────────────────── */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background var(--transition-normal),
+    border-color var(--transition-normal),
+    color var(--transition-normal),
+    transform var(--transition-fast);
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  background: rgba(100, 108, 255, 0.1);
+  color: var(--color-primary);
+}
+
+.theme-toggle:active {
+  transform: scale(0.93);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Sizes ─── */
+.theme-toggle--sm {
+  width:  1.75rem;
+  height: 1.75rem;
+  font-size: 0.85rem;
+}
+
+.theme-toggle--md {
+  width:  2.25rem;
+  height: 2.25rem;
+  font-size: 1.1rem;
+}
+
+.theme-toggle--lg {
+  width:  2.75rem;
+  height: 2.75rem;
+  font-size: 1.3rem;
+}
+
+/* ── Icon ─── */
+.theme-toggle__icon {
+  display: block;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Dark-mode variant: sun icon glows slightly ─── */
+.theme-toggle--dark {
+  color: var(--color-warning);
+  border-color: rgba(255, 212, 59, 0.3);
+}
+
+.theme-toggle--dark:hover {
+  background: rgba(255, 212, 59, 0.12);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* ── Light-mode variant: moon icon is subtle ─── */
+.theme-toggle--light {
+  color: var(--color-text-muted);
+}

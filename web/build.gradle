@@ -1,0 +1,56 @@
+// web module
+//
+// Responsibility: Spring Boot application entry-point, REST controllers,
+// request/response DTOs, and server configuration.
+// Depends on :core (and transitively on :metadata).
+
+plugins {
+    id 'org.springframework.boot' version "${springBootVersion}"
+}
+
+description = 'Spring Boot web layer — REST controllers and application entry-point'
+
+// Only the :web module produces an executable Boot JAR.
+// All other submodules produce plain JARs.
+bootJar {
+    enabled = true
+    archiveFileName = 'set-aside-application.jar'
+}
+
+jar {
+    // Disable the plain jar task for this module; the bootJar replaces it.
+    enabled = false
+}
+
+dependencies {
+    // Intra-project: web orchestrates core and metadata
+    implementation project(':core')
+    implementation project(':metadata')
+
+    // Spring Boot starters
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // JWT — JJWT 0.11.x (API + impl + Jackson serialiser)
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly    'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly    'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    // PostgreSQL JDBC driver
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // MapStruct
+    implementation 'org.mapstruct:mapstruct:1.6.2'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.2'
+
+    // Swagger/OpenAPI
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+}
